@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bloqueur Shorts</string>
+    <string name="service_description">Détecte quand YouTube Shorts ou Instagram Reels s\'ouvre et vous en fait sortir aussitôt (touche Retour). L\'application ne lit et n\'envoie aucune donnée : elle regarde seulement si l\'écran affiché est un Short ou un Reel.</string>
+</resources>

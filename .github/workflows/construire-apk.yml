@@ -1,0 +1,41 @@
+name: Construire l'APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Compiler
+        run: gradle assembleRelease --no-daemon
+
+      - name: Renommer l'APK
+        run: cp app/build/outputs/apk/release/app-release.apk BloqueurShorts.apk
+
+      - name: Publier la version
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Bloqueur Shorts 1.${{ github.run_number }}
+          body: |
+            Sur le téléphone, téléchargez **BloqueurShorts.apk** ci-dessous, puis ouvrez-le pour l'installer.
+            Mode d'emploi complet : voir le README du dépôt.
+          files: BloqueurShorts.apk
+          make_latest: true

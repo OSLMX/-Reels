@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Sur GitHub, chaque compilation a un numéro qui augmente : il sert de numéro de version,
+// ce qui permet d'installer une nouvelle version par-dessus l'ancienne.
+def numeroCompilation = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace 'fr.bloqueurshorts'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'fr.bloqueurshorts'
+        minSdk 29
+        targetSdk 35
+        versionCode numeroCompilation
+        versionName "1.${numeroCompilation}"
+    }
+
+    signingConfigs {
+        release {
+            // Clé de signature fixe : toutes les versions ont la même signature,
+            // donc les mises à jour s'installent sans désinstaller.
+            storeFile file('../signature/bloqueur.p12')
+            storeType 'pkcs12'
+            storePassword 'bloqueurshorts'
+            keyAlias 'bloqueur'
+            keyPassword 'bloqueurshorts'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
